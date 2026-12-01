@@ -1,6 +1,4 @@
 """Run verbose doctests and return their output, including failures."""
-import doctest
-from pathlib import Path
 from tools.safe import is_path_safe
 import subprocess
 import sys
