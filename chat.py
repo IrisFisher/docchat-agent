@@ -63,7 +63,7 @@ class Chat:
         self.messages = []
         if 'AGENTS.md' in os.listdir('.'):
             self.messages.append({'role': 'system', 'content': cat('AGENTS.md')}) #something wrong with the cat function
-        print(self.messages)
+
 
     def send_message(self, text):
         """Run tool requests until the model answers; see the class example."""
