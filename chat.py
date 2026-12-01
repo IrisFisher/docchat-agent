@@ -61,12 +61,13 @@ class Chat:
     def __init__(self):
         """Start an empty conversation; see the class example."""
         self.messages = []
-        if 'AGENTS.md' in git.Repo('.').git_dir:
-            self.messages.append(cat('AGENTS.md'))
-
+        if 'AGENTS.md' in os.listdir('.'):
+            self.messages.append({'role': 'system', 'content': cat('AGENTS.md')}) #something wrong with the cat function
+        print(self.messages)
 
     def send_message(self, text):
         """Run tool requests until the model answers; see the class example."""
+        #print(self.messages)
         load_dotenv()
         client = Groq()
         self.messages.append({'role': 'user', 'content': text})
