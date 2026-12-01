@@ -60,13 +60,10 @@ class Chat:
 
     def __init__(self):
         """Start an empty conversation; see the class example."""
-        try:
-            workingDirectory = git.Repo('.').git_dir
-            self.messages = []
-            if 'AGENTS.md' in workingDirectory:
-                self.messages.append(cat('AGENTS.md'))
-        except git.exc.InvalidGitRepositoryError:
-            print("Sorry. This isn't a working git repository.")
+        self.messages = []
+        if 'AGENTS.md' in git.Repo('.').git_dir:
+            self.messages.append(cat('AGENTS.md'))
+
 
     def send_message(self, text):
         """Run tool requests until the model answers; see the class example."""
@@ -131,13 +128,17 @@ def main():
     ...     main()
     ...     loop.assert_called_once()
     """
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('message', nargs='?')
-    args = parser.parse_args()
-    if args.message:
-        print(Chat().send_message(args.message))
-    else:
-        repl()
+    try:
+        git.Repo('.').git_dir
+        parser = argparse.ArgumentParser(description=__doc__)
+        parser.add_argument('message', nargs='?')
+        args = parser.parse_args()
+        if args.message:
+            print(Chat().send_message(args.message))
+        else:
+            repl()
+    except git.exc.InvalidGitRepositoryError:
+        print("InvalidGitRepositoryError: Sorry. This is not a working git repository.")
 
 
 if __name__ == '__main__':
