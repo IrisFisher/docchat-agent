@@ -12,9 +12,10 @@ from tools.ls import ls
 from tools.cat import cat
 from tools.grep import grep
 from tools.doctests import doctests
+from tools.write_files import write_files
 
 
-functions = {'calculate': calculate, 'ls': ls, 'cat': cat, 'grep': grep, 'doctests': doctests}
+functions = {'calculate': calculate, 'ls': ls, 'cat': cat, 'grep': grep, 'doctests': doctests, 'write_files': write_files}
 tool_specs = [
     {'type': 'function', 'function': {
         'name': 'calculate', 'description': 'Evaluate an arithmetic expression.',
@@ -36,7 +37,13 @@ tool_specs = [
         'name': 'doctests', 'description': 'Run verbose doctests and return their output, including failures.',
         'parameters': {'type': 'object', 'properties': {
             'path': {'type': 'string'}},
-            'required': ['path']}}},
+            'required': ['path']}}},    
+    {'type': 'function', 'function': {
+        'name': 'write_files', 'description': 'Accept a list of dictionaries with path and contents. Write each contents to the cooresponding path, make one commit, and return the doctest reports for every Python file.',
+        'parameters': {'type': 'object', 'properties': {
+            'files': {'type': 'list'},
+            'commit_message': {'type': 'string'}},
+            'required': ['files','commit_message']}}},
 ]
 
 
