@@ -13,22 +13,22 @@ def write_files(files, commit_message):
 
     for file in files:   
         if not is_path_safe(file['path']):
-            return 'Unsafe path'
+            output += 'Unsafe path' + file['path'] + '\n'
         try:
             with open(file['path'], 'w', encoding='utf-8') as f:
                 f.write(file['contents'])
-                return(file['path'])
             if '.py' in file['path']:
                 output += (doctests(file['path']))
             repo.index.add([file['path']])
         except (OSError, UnicodeError):
-            output += 'Cannot read file' + file['path']
+            output += 'Cannot read file' + file['path']+ '\n'
         
     repo.index.commit(commit_message)
     origin = repo.remotes[0]
     origin.push()
-    
     return output 
+
+write_files([{'path': 'one.txt', 'contents': 'café\n'}, {'path': 'two.txt', 'contents': 'second\n'}], 'add two fixtures')
 
 #print(write_files([{'path': 'tools/test.txt','contents': 'helloooo'}, {'path': 'tools/test2.py', 'contents': """def frost_warning(temperature):
 #    '''Describe whether the temperature is at or below freezing.

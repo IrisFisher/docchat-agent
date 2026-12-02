@@ -41,8 +41,7 @@ tool_specs = [
     {'type': 'function', 'function': {
         'name': 'write_files', 'description': 'Accept a list of dictionaries with path and contents. Write each contents to the cooresponding path, make one commit, and return the doctest reports for every Python file.',
         'parameters': {'type': 'object', 'properties': {
-            'files': {'type': 'list'},
-            'commit_message': {'type': 'string'}},
+            'files': {'type': 'list'}, 'commit_message': {'type': 'string'}},
             'required': ['files','commit_message']}}},
 ]
 
