@@ -11,7 +11,8 @@ def write_files(files, commit_message):
     output = ''
     repo = Repo('.')
 
-    for file in files:   
+    for file in list(files):
+        file = dict(file)   
         if not is_path_safe(file['path']):
             output += 'Unsafe path' + file['path'] + '\n'
         try:
@@ -28,19 +29,4 @@ def write_files(files, commit_message):
     origin.push()
     return output 
 
-write_files([{'path': 'one.txt', 'contents': 'café\n'}, {'path': 'two.txt', 'contents': 'second\n'}], 'add two fixtures')
-
-#print(write_files([{'path': 'tools/test.txt','contents': 'helloooo'}, {'path': 'tools/test2.py', 'contents': """def frost_warning(temperature):
-#    '''Describe whether the temperature is at or below freezing.
-#
-#
-#    >>> frost_warning(-2)
-#    'frost'
-#    >>> frost_warning(0)
-#    'frost'
-#    >>> frost_warning(8)
-#    'clear'
-#    '''
-#    if temperature <= 0:
-#        return 'frost'
-#    return 'clear'"""}],'testing'))
+#write_files([{'path': 'one.txt', 'contents': 'café\n'}, {'path': 'two.txt', 'contents': 'second\n'}], 'add two fixtures')

@@ -13,9 +13,10 @@ from tools.cat import cat
 from tools.grep import grep
 from tools.doctests import doctests
 from tools.write_files import write_files
+from tools.write_file import write_file
 
 
-functions = {'calculate': calculate, 'ls': ls, 'cat': cat, 'grep': grep, 'doctests': doctests, 'write_files': write_files}
+functions = {'calculate': calculate, 'ls': ls, 'cat': cat, 'grep': grep, 'doctests': doctests, 'write_files': write_files, 'write_file': write_file}
 tool_specs = [
     {'type': 'function', 'function': {
         'name': 'calculate', 'description': 'Evaluate an arithmetic expression.',
@@ -41,8 +42,13 @@ tool_specs = [
     {'type': 'function', 'function': {
         'name': 'write_files', 'description': 'Accept a list of dictionaries with path and contents. Write each contents to the cooresponding path, make one commit, and return the doctest reports for every Python file.',
         'parameters': {'type': 'object', 'properties': {
-            'files': {'type': 'list'}, 'commit_message': {'type': 'string'}},
+            'files': {'type': 'array'}, 'commit_message': {'type': 'string'}},
             'required': ['files','commit_message']}}},
+    {'type': 'function', 'function': {
+        'name': 'write_file', 'description': 'Write UTF-8 text, commit the change, and return the doctest report if the file is Python.',
+        'parameters': {'type': 'object', 'properties': {
+            'path': {'type': 'string'}, 'contents': {'type': 'string'}, 'commit_message': {'type': 'string'}},
+            'required': ['path', 'contents', 'commit_message']}}},
 ]
 
 
