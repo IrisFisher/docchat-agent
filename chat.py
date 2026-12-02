@@ -14,9 +14,10 @@ from tools.grep import grep
 from tools.doctests import doctests
 from tools.write_files import write_files
 from tools.write_file import write_file
+from tools.rm import rm
 
 
-functions = {'calculate': calculate, 'ls': ls, 'cat': cat, 'grep': grep, 'doctests': doctests, 'write_files': write_files, 'write_file': write_file}
+functions = {'calculate': calculate, 'ls': ls, 'cat': cat, 'grep': grep, 'doctests': doctests, 'write_files': write_files, 'write_file': write_file, 'rm': rm}
 tool_specs = [
     {'type': 'function', 'function': {
         'name': 'calculate', 'description': 'Evaluate an arithmetic expression.',
@@ -49,6 +50,11 @@ tool_specs = [
         'parameters': {'type': 'object', 'properties': {
             'path': {'type': 'string'}, 'contents': {'type': 'string'}, 'commit_message': {'type': 'string'}},
             'required': ['path', 'contents', 'commit_message']}}},
+    {'type': 'function', 'function': {
+        'name': 'rm', 'description': 'Delete files matching a path or glob and commit the deletion. An empty match must leave the repository unchanged.',
+        'parameters': {'type': 'object', 'properties': {
+            'path': {'type': 'string'}},
+            'required': ['path']}}},
     ]
 
 
@@ -156,3 +162,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+
