@@ -14,5 +14,5 @@ def rm(path):
     else:
         return ('No files match the given path.')
     
-    repo.index.commit('[docchat] rm <' + path + '>')
+    repo.index.commit('[docchat] rm ' + path)
 
