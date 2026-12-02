@@ -12,18 +12,19 @@ def write_files(files, commit_message):
     repo = Repo('.')
 
     for file in list(files):
-        file = dict(file)   
         if not is_path_safe(file['path']):
-            output += 'Unsafe path' + str(file['path']) + '\n'
-        else:
-            try:
-                with open(file['path'], 'w', encoding='utf-8') as f:
-                    f.write(file['contents'])
-                if '.py' in file['path']:
-                    output += str(doctests(file['path']))
-                repo.index.add([file['path']])
-            except (OSError, UnicodeError):
-                output += 'Cannot read file' + str(file['path']) + '\n'
+            return('Unsafe path' + str(file['path']))
+
+    for file in list(files):
+        file = dict(file)
+        try:
+            with open(file['path'], 'w', encoding='utf-8') as f:
+                f.write(file['contents'])
+            if '.py' in file['path']:
+                output += str(doctests(file['path']))
+            repo.index.add([file['path']])
+        except (OSError, UnicodeError):
+            output += 'Cannot read file' + str(file['path']) + '\n'
         
     repo.index.commit('[docchat] ' + str(commit_message))
     return output 
