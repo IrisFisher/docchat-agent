@@ -7,9 +7,10 @@ def rm(path):
     repo = Repo('.')
     files = sorted(glob.glob(path))
     if files:
-        for file in sorted(glob.glob(path)):
+        for file in files:
             if not is_path_safe(file):
-                continue
+                return('Unsafe path' + str(file))
+        for file in files:
             repo.index.remove([file], working_tree = True)
     else:
         return ('No files match the given path.')
