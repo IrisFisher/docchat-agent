@@ -24,9 +24,9 @@ def write_files(files, commit_message):
         except (OSError, UnicodeError):
             output += 'Cannot read file' + file['path']+ '\n'
         
-    repo.index.commit(commit_message)
-    origin = repo.remotes[0]
-    origin.push()
+    #repo.index.commit(commit_message)
+    #origin = repo.remotes[0]
+    #origin.push()
     return output 
 
 #write_files([{'path': 'one.txt', 'contents': 'café\n'}, {'path': 'two.txt', 'contents': 'second\n'}], 'add two fixtures')

@@ -49,7 +49,7 @@ tool_specs = [
         'parameters': {'type': 'object', 'properties': {
             'path': {'type': 'string'}, 'contents': {'type': 'string'}, 'commit_message': {'type': 'string'}},
             'required': ['path', 'contents', 'commit_message']}}},
-]
+    ]
 
 
 class Chat:

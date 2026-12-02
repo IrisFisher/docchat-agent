@@ -1,7 +1,8 @@
-from pathlib import Path
 from tools.write_files import write_files
 from tools.safe import is_path_safe
 
 def write_file(path, contents, commit_message):
     '''Write UTF-8 text, commit the change, and return the doctest report if the file is Python.'''
+    if not is_path_safe(path):
+        return('Unsafe path')
     return(write_files([{'path': path, 'contents': contents}], commit_message))
