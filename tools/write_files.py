@@ -12,7 +12,6 @@ def write_files(files, commit_message):
     repo = Repo('.')
 
     for file in files:   
-        
         if not is_path_safe(file['path']):
             return 'Unsafe path'
         try:
@@ -25,9 +24,9 @@ def write_files(files, commit_message):
         except (OSError, UnicodeError):
             output += 'Cannot read file' + file['path']
         
-        repo.index.commit('commit from python')
-        origin = repo.remotes[0]
-        origin.push()
+    repo.index.commit(commit_message)
+    origin = repo.remotes[0]
+    origin.push()
     
     return output 
 
