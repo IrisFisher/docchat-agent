@@ -15,18 +15,17 @@ def write_files(files, commit_message):
         file = dict(file)   
         if not is_path_safe(file['path']):
             output += 'Unsafe path' + file['path'] + '\n'
-        try:
-            with open(file['path'], 'w', encoding='utf-8') as f:
-                f.write(file['contents'])
-            if '.py' in file['path']:
-                output += (doctests(file['path']))
-            repo.index.add([file['path']])
-        except (OSError, UnicodeError):
-            output += 'Cannot read file' + file['path']+ '\n'
+        else:
+            try:
+                with open(file['path'], 'w', encoding='utf-8') as f:
+                    f.write(file['contents'])
+                if '.py' in file['path']:
+                    output += (doctests(file['path']))
+                repo.index.add([file['path']])
+            except (OSError, UnicodeError):
+                output += 'Cannot read file' + file['path']+ '\n'
         
-    #repo.index.commit(commit_message)
-    #origin = repo.remotes[0]
-    #origin.push()
+    repo.index.commit('[docchat] <' + commit_message + '>')
     return output 
 
 #write_files([{'path': 'one.txt', 'contents': 'café\n'}, {'path': 'two.txt', 'contents': 'second\n'}], 'add two fixtures')
