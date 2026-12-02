@@ -15,9 +15,9 @@ def write_files(files, commit_message):
         if not is_path_safe(file['path']):
             return 'Unsafe path'
         try:
-            print(file['path'])
             with open(file['path'], 'w', encoding='utf-8') as f:
                 f.write(file['contents'])
+                return(file['path'])
             if '.py' in file['path']:
                 output += (doctests(file['path']))
             repo.index.add([file['path']])
